@@ -99,7 +99,12 @@ main() {
   refresh_brew_environment
   phase "Install packages" "${ROOT_DIR}/scripts/install/install-packages.sh"
   phase "Install Node.js" "${ROOT_DIR}/scripts/install/install-node.sh"
+  if command_exists fnm; then
+    eval "$(fnm env --shell bash)"
+  fi
   phase "Configure Java" "${ROOT_DIR}/scripts/install/install-java.sh"
+  export JAVA_HOME="${MB_BREW_PREFIX}/opt/${MB_JAVA_FORMULA}"
+  export PATH="${JAVA_HOME}/bin:${PATH}"
   phase "Configure shell" "${ROOT_DIR}/scripts/configure/configure-shell.sh"
   phase "Configure Git" "${ROOT_DIR}/scripts/configure/configure-git.sh"
 

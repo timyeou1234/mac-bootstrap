@@ -1,5 +1,3 @@
-tap "homebrew/bundle"
-
 brew "git"
 brew "gh"
 brew "fnm"
@@ -19,7 +17,7 @@ brew "docker-compose"
 
 cask "visual-studio-code"
 cask "intellij-idea"
-cask "docker"
+cask "docker-desktop"
 cask "ghostty"
 cask "bruno"
 cask "raycast"

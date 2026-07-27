@@ -13,9 +13,23 @@ if ! command_exists code; then
   exit 0
 fi
 
+installed_extensions="$(code --list-extensions | tr '[:upper:]' '[:lower:]')"
+failed_extensions=''
+
 while IFS= read -r extension; do
   [[ -z "${extension}" || "${extension}" == \#* ]] && continue
-  run code --install-extension "${extension}" --force
+  if printf '%s\n' "${installed_extensions}" | grep -Fqx "${extension}"; then
+    info "VS Code extension already installed: ${extension}"
+    continue
+  fi
+  if ! run code --install-extension "${extension}"; then
+    warn "Could not install VS Code extension: ${extension}"
+    failed_extensions="${failed_extensions} ${extension}"
+  fi
 done <"${ROOT_DIR}/vscode/extensions.txt"
+
+if [[ -n "${failed_extensions}" ]]; then
+  warn "Some optional extensions require manual review:${failed_extensions}"
+fi
 
 success "VS Code extensions are configured."
