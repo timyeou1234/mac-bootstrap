@@ -1,0 +1,31 @@
+name: Bug report
+description: Report unsafe, non-idempotent, or incorrect bootstrap behavior
+title: "fix: "
+body:
+  - type: textarea
+    id: state
+    attributes:
+      label: Initial machine state
+      description: macOS version, architecture, and relevant existing configuration.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: Redact usernames, paths, tokens, keys, and company information.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: I removed credentials and personal information.
+          required: true
