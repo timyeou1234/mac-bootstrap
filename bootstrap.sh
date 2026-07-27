@@ -35,6 +35,7 @@ load_defaults() {
   export MB_NON_INTERACTIVE="${MB_NON_INTERACTIVE:-0}"
   export MB_NODE_VERSION="${MB_NODE_VERSION:-lts}"
   export MB_JAVA_FORMULA="${MB_JAVA_FORMULA:-openjdk@21}"
+  export MB_DOCKER_START_TIMEOUT="${MB_DOCKER_START_TIMEOUT:-180}"
   export MB_INSTALL_CASKS="${MB_INSTALL_CASKS:-1}"
   export MB_INSTALL_VSCODE="${MB_INSTALL_VSCODE:-1}"
   export MB_APPLY_MACOS_DEFAULTS="${MB_APPLY_MACOS_DEFAULTS:-0}"
@@ -112,6 +113,12 @@ main() {
     phase "Configure VS Code" "${ROOT_DIR}/scripts/configure/configure-vscode.sh"
   else
     info "Skipping VS Code extensions."
+  fi
+
+  if [[ "${MB_INSTALL_CASKS}" == "1" ]]; then
+    phase "Start Docker Desktop" "${ROOT_DIR}/scripts/configure/start-docker.sh"
+  else
+    info "Skipping Docker Desktop startup."
   fi
 
   if [[ "${MB_INSTALL_MAS_APPS}" == "1" ]]; then

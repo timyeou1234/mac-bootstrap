@@ -26,8 +26,9 @@ cd mac-bootstrap
 ```
 
 The default run installs Homebrew packages and applications, Node.js, Java, shell
-integration, Git defaults, and VS Code extensions. It does **not** change macOS
-preferences or install App Store applications.
+integration, Git defaults, and VS Code extensions. It also launches Docker Desktop and
+waits for its daemon with a bounded timeout. It does **not** change macOS preferences
+or install App Store applications.
 
 ## Options
 
@@ -78,14 +79,16 @@ Set machine- or company-specific values in your existing dotfiles or in
 ## Docker Desktop first launch
 
 Docker Desktop requires an interactive first launch before its daemon is available.
-After the bootstrap finishes:
+The bootstrap runs the following command automatically:
 
 ```bash
 open -a Docker
 ```
 
-Accept Docker's terms and any macOS permission prompts, then wait until Docker Desktop
-reports that the engine is running. Verify both the CLI and daemon:
+Accept Docker's terms and any macOS permission prompts while the bootstrap waits. It
+stops with recovery instructions if the daemon does not become ready within three
+minutes. After Docker Desktop reports that the engine is running, verify both the CLI
+and daemon:
 
 ```bash
 docker version
