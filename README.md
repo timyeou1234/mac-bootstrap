@@ -75,6 +75,27 @@ The project intentionally avoids owning entire user files:
 Set machine- or company-specific values in your existing dotfiles or in
 `~/.config/mac-bootstrap/local.zsh`, which is sourced when present.
 
+## Docker Desktop first launch
+
+Docker Desktop requires an interactive first launch before its daemon is available.
+After the bootstrap finishes:
+
+```bash
+open -a Docker
+```
+
+Accept Docker's terms and any macOS permission prompts, then wait until Docker Desktop
+reports that the engine is running. Verify both the CLI and daemon:
+
+```bash
+docker version
+docker compose version
+```
+
+Homebrew may request the macOS administrator password while installing Docker Desktop
+CLI links. Enter that password only in your own interactive terminal; never provide it
+to this repository, an issue, a log, or an automation agent.
+
 ## Commands
 
 ```bash
@@ -114,8 +135,9 @@ The bootstrap stops on unexpected errors and prints the failed phase. Homebrew a
 runtime managers are naturally resumable, so rerunning the same command is the normal
 recovery path. Managed file edits are additive and do not delete existing content.
 
-Use `./scripts/doctor.sh` after a partial run. Some GUI applications, especially Docker
-Desktop, may need to be opened once before their CLI becomes available.
+Use `./scripts/doctor.sh` after a partial run. Follow the
+[Docker Desktop first-launch steps](#docker-desktop-first-launch) before diagnosing a
+missing Docker daemon.
 
 ## Security
 
