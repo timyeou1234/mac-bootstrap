@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install shell tooling
+        run: brew install shellcheck shfmt
+      - name: Check executable files
+        run: |
+          test -x bootstrap.sh
+          find scripts tests -name '*.sh' -type f -exec test -x {} \;
+      - name: Lint
+        run: make lint
+      - name: Test
+        run: make test
+      - name: Bootstrap CLI smoke test
+        run: ./bootstrap.sh --help

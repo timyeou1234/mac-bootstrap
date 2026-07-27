@@ -1,0 +1,25 @@
+name: Improvement
+description: Propose a maintainable bootstrap capability
+title: "feat: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What recurring machine-management problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed approach
+      description: Explain idempotency, dry-run, rollback, and compatibility.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Include the option of leaving this outside the bootstrap.
+    validations:
+      required: true

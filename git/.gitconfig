@@ -1,0 +1,16 @@
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+[alias]
+	co = checkout
+	br = branch
+	ci = commit
+	st = status --short --branch
+	lg = log --graph --decorate --oneline --all
+	last = log -1 HEAD --stat
+	undo = reset --soft HEAD~1
